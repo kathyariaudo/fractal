@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Circulatorio - Zoom Fractal Progresivo</title>
+  <link rel="stylesheet" href="estilo/estilo.css">
+</head>
+<body>
+
+<h1>🫀 Sistema Circulatorio — Zoom Progresivo → Fractal</h1>
+<p class="sub">Desliza para explorar desde el cuerpo completo hasta el infinito fractal vascular</p>
+
+<div class="container">
+  <div class="svg-wrap">
+    <svg id="svg" width="480" height="780" viewBox="0 0 480 780">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4a4a6a" stop-opacity=".5"/><stop offset="100%" stop-color="#3a3a5a" stop-opacity=".3"/></linearGradient>
+        <filter id="gR"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="gB"><feGaussianBlur stdDeviation="1.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="gH"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="hg"><stop offset="0%" stop-color="#dd3333"/><stop offset="100%" stop-color="#881111"/></radialGradient>
+        <radialGradient id="liverGrad" cx="30%" cy="30%">
+          <stop offset="0%" style="stop-color:#c9946e;stop-opacity:.9"/>
+          <stop offset="40%" style="stop-color:#b87333;stop-opacity:.8"/>
+          <stop offset="100%" style="stop-color:#8b5a2b;stop-opacity:.7"/>
+        </radialGradient>
+        <clipPath id="bc"><path d="M240,16 C208,16 184,36 172,60 C160,84 160,108 168,126 C175,140 182,150 188,157
+        C168,163 144,174 120,194 C92,218 68,250 56,288 C49,312 46,338 49,365
+        C52,392 59,416 68,440 C75,455 84,470 92,485 L88,500 C85,512 88,526 95,532
+        C102,538 114,532 120,524 C126,516 130,504 133,492 C140,466 144,440 148,414
+        L154,404 L160,428 C168,454 174,480 178,508 C182,535 185,564 190,592
+        C194,616 198,640 202,664 C205,684 208,704 210,724 L210,742
+        C210,754 218,762 240,762 C262,762 270,754 270,742 L270,724
+        C272,704 275,684 278,664 C282,640 286,616 290,592
+        C294,564 300,535 306,508 C312,488 318,472 324,458
+        L330,438 C338,414 345,388 352,368 C358,348 364,328 368,310
+        C372,292 374,272 370,252 C366,234 358,218 346,204
+        C334,190 322,180 310,174 C298,168 288,162 278,156
+        C282,150 288,138 292,126 C298,110 300,92 290,78
+        C280,64 266,16 240,16 Z"/></clipPath>
+      </defs>
+
+      <!-- BODY -->
+      <g clip-path="url(#bc)"><rect width="480" height="780" fill="url(#bg)" opacity=".4"/></g>
+      <g id="bodyOut" opacity=".7">
+        <ellipse cx="240" cy="90" rx="52" ry="62" fill="none" stroke="#5a5a8a" stroke-width="1.5"/>
+        <rect x="220" y="148" width="40" height="26" rx="9" fill="none" stroke="#5a5a8a" stroke-width="1"/>
+        <path d="M182,170 C162,176 138,190 122,214 C106,238 96,268 93,302 C90,336 94,370 100,400
+        C106,424 114,442 126,454 L138,458 L144,438 C150,416 158,392 164,370 L172,350
+        L178,376 C186,402 192,430 196,458 L198,482 L262,482 L264,458
+        C268,430 274,402 282,376 L288,350 L294,370 C300,392 308,416 316,438
+        C322,452 332,440 340,422 C348,396 354,372 358,348 C362,320 364,292 362,264
+        C360,236 352,208 340,186 C328,164 310,178 292,170 Z" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1.4"/>
+        <path d="M122,200 C98,208 72,230 58,260 C44,290 38,326 35,362 C32,398 36,434 45,464
+        C52,482 62,498 72,512 L76,518 L84,512 C90,502 94,488 93,472
+        C92,450 88,426 85,404 C82,382 80,358 82,336 C84,304 90,272 102,248
+        C112,228 122,214 132,210 Z" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1.2"/>
+        <path d="M358,200 C382,208 408,230 422,260 C436,290 442,326 445,362 C448,398 444,434 435,464
+        C428,482 418,498 408,512 L404,518 L396,512 C390,502 386,488 387,472
+        C388,450 392,426 395,404 C398,382 400,358 398,336 C396,304 390,272 378,248
+        C368,228 358,214 348,210 Z" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1.2"/>
+        <ellipse cx="72" cy="528" rx="11" ry="15" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1"/>
+        <ellipse cx="408" cy="528" rx="11" ry="15" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1"/>
+        <path d="M144,458 C136,482 130,516 128,554 C126,592 128,634 132,672
+        C136,696 140,722 146,742 L148,756 L178,756 C176,740 172,720 168,700
+        C164,680 162,660 160,642 C158,614 160,586 164,560
+        C170,532 176,504 178,476 Z" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1.2"/>
+        <path d="M316,458 C324,482 330,516 332,554 C334,592 332,634 328,672
+        C324,696 320,722 314,742 L312,756 L282,756 C284,740 288,720 292,700
+        C296,680 298,660 300,642 C302,614 300,586 296,560
+        C290,532 284,504 282,476 Z" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1.2"/>
+        <path d="M146,742 C144,754 146,766 152,770 L190,770 C192,760 190,752 186,742 Z" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1"/>
+        <path d="M314,742 C316,754 314,766 308,770 L270,770 C268,760 270,752 274,742 Z" fill="url(#bg)" stroke="#5a5a8a" stroke-width="1"/>
+      </g>
+
+      <!-- CIRCULATORY -->
+      <g id="circ">
+        <!-- === ARTERIES === -->
+        <g id="artG" opacity=".9">
+          <path d="M240,350 L240,326 L236,312 L226,300 L214,293 L200,290" fill="none" stroke="#cc3333" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M214,293 L216,312 L220,338 L224,370 L228,405 L230,442 L232,478 L235,515 L238,552 L240,588 L242,625" fill="none" stroke="#cc3333" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M214,293 L228,280 L244,268 L258,260 L272,254" fill="none" stroke="#cc3333" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M272,254 L278,232 L282,210 L286,188 L288,168 L290,148 L288,130 L285,115 L280,102" fill="none" stroke="#cc3333" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M280,102 L285,92 L292,84 L300,78 L308,74" fill="none" stroke="#cc3333" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M285,92 L295,88 L305,82 L312,78" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M292,84 L298,76 L305,70 L312,66" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M280,102 L272,92 L265,85 L260,80" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M288,130 L292,118 L298,108 L305,100 L310,94" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M305,100 L312,95 L318,92" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M310,94 L315,88 L320,84" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M244,268 L238,250 L232,232 L228,214 L224,196 L222,178 L220,162 L218,148 L215,135 L212,122 L210,110 L208,100" fill="none" stroke="#cc3333" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M208,100 L202,90 L195,82 L188,76 L180,72" fill="none" stroke="#cc3333" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M202,90 L192,86 L182,80 L175,76" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M195,82 L188,74 L180,68 L174,64" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M208,100 L216,90 L222,83 L228,78" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M220,162 L215,150 L208,140 L200,132 L195,126" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M200,132 L192,126 L186,122" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M195,126 L190,118 L186,112" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M212,122 L205,108 L198,96 L192,86" fill="none" stroke="#cc3333" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M280,102 L288,88 L298,76 L306,66" fill="none" stroke="#cc3333" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M272,254 L288,246 L308,238 L330,230 L350,226 L368,226 L382,230" fill="none" stroke="#cc3333" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M308,238 L318,232 L328,228" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M288,246 L292,260 L295,278 L298,298 L300,318" fill="none" stroke="#cc3333" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M295,278 L305,275 L315,274" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M298,298 L308,295 L318,294" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M214,293 L196,286 L176,278 L154,272 L134,268 L116,268 L100,272 L86,280" fill="none" stroke="#cc3333" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M176,278 L166,272 L156,268" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M196,286 L192,300 L188,318 L185,338 L183,358" fill="none" stroke="#cc3333" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M188,318 L178,315 L168,314" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M185,338 L175,335 L165,334" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M382,230 L386,258 L388,290 L390,322 L392,355 L393,385 L394,412 L394,436 L392,456 L388,472 L382,486 L376,496" fill="none" stroke="#cc3333" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M388,290 L398,285 L408,282" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M390,322 L400,318 L410,316 L418,318" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M392,355 L402,352 L410,352" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M393,385 L404,382 L414,382" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M394,412 L396,430 L398,448 L400,464 L402,478 L404,490 L406,500" fill="none" stroke="#cc3333" stroke-width="2" stroke-linecap="round"/>
+          <path d="M406,500 L410,512 L415,522 L420,530 L426,536 L432,540" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M415,522 L420,530 L426,536 L430,542" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M406,500 L402,514 L398,526 L395,536 L392,544 L388,550" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M398,526 L392,536 L386,544" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M86,280 L82,308 L80,340 L78,372 L76,405 L75,435 L74,462 L74,486 L76,506 L80,522 L86,536 L92,546" fill="none" stroke="#cc3333" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M80,340 L70,335 L60,332" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M78,372 L68,368 L58,366 L50,368" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M76,405 L66,402 L58,402" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M74,462 L72,480 L70,496 L68,510 L66,522 L64,532 L62,542" fill="none" stroke="#cc3333" stroke-width="2" stroke-linecap="round"/>
+          <path d="M62,542 L58,554 L54,564 L50,572 L46,578 L42,582" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M54,564 L48,572 L44,578 L40,584" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M62,542 L66,556 L70,568 L74,578 L76,586 L78,592" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M70,568 L76,578 L80,586" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M220,338 L200,335 L182,334" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M228,370 L248,368 L266,367" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M224,405 L206,403 L190,402" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M230,442 L248,440 L264,439" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M200,335 L188,338 L178,342" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M266,367 L276,370 L284,375" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M190,402 L180,406 L172,412" fill="none" stroke="#cc3333" stroke-width=".8" stroke-linecap="round"/>
+          <path d="M264,439 L274,443 L282,448" fill="none" stroke="#cc3333" stroke-width=".8" stroke-linecap="round"/>
+          <path d="M232,478 L216,482 L198,485 L180,488 L164,490 L150,492" fill="none" stroke="#cc3333" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M198,485 L190,480 L182,478" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M180,488 L170,482 L162,478 L156,476" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M170,482 L174,476 L178,472" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M164,490 L156,486 L148,484 L142,484" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M156,486 L150,490 L146,492" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M242,478 L260,482 L278,485 L294,488 L308,490 L320,492" fill="none" stroke="#cc3333" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M278,485 L286,480 L294,478" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M294,488 L304,482 L312,478 L318,476" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M308,490 L316,486 L322,484 L328,484" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M238,515 L226,526 L214,536 L202,545 L190,554 L180,562" fill="none" stroke="#cc3333" stroke-width="2" stroke-linecap="round"/>
+          <path d="M238,515 L250,526 L262,536 L274,545 L286,554 L296,562 L304,568" fill="none" stroke="#cc3333" stroke-width="2" stroke-linecap="round"/>
+          <path d="M214,536 L208,542 L204,548" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M262,536 L268,542 L272,548" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M202,545 L196,552 L192,558" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M274,545 L280,552 L284,558" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M242,588 L230,598 L218,608 L208,616 L198,624" fill="none" stroke="#cc3333" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M242,588 L254,598 L266,608 L276,616 L286,624" fill="none" stroke="#cc3333" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M218,608 L212,614 L208,620" fill="none" stroke="#cc3333" stroke-width=".8" stroke-linecap="round"/>
+          <path d="M266,608 L272,614 L276,620" fill="none" stroke="#cc3333" stroke-width=".8" stroke-linecap="round"/>
+          <path d="M235,552 L218,555 L198,558 L178,560 L160,562 L145,563" fill="none" stroke="#cc3333" stroke-width="2" stroke-linecap="round"/>
+          <path d="M178,560 L170,556 L164,554" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M178,560 L172,564 L168,568" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M160,562 L154,558 L150,556" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M160,562 L156,566 L152,570" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M250,552 L268,555 L288,558 L308,560 L326,562 L342,563" fill="none" stroke="#cc3333" stroke-width="2" stroke-linecap="round"/>
+          <path d="M308,560 L316,556 L322,554" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M308,560 L314,564 L318,568" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M326,562 L332,558 L336,556" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M326,562 L330,566 L334,570" fill="none" stroke="#cc3333" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M242,625 L232,644 L218,660 L202,674 L186,686 L172,698 L160,710 L150,724 L142,738 L136,752 L132,764" fill="none" stroke="#cc3333" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M242,625 L252,644 L266,660 L282,674 L298,686 L312,698 L324,710 L334,724 L342,738 L348,752 L352,764" fill="none" stroke="#cc3333" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M218,660 L210,668 L202,678 L196,690" fill="none" stroke="#cc3333" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M202,678 L194,674 L188,672" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M196,690 L190,698 L186,706" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M266,660 L274,668 L282,678 L288,690" fill="none" stroke="#cc3333" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M282,678 L290,674 L296,672" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M288,690 L294,698 L298,706" fill="none" stroke="#cc3333" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M160,710 L158,728 L156,746 L154,762 L152,776 L150,788" fill="none" stroke="#cc3333" stroke-width="2" stroke-linecap="round"/>
+          <path d="M158,728 L150,732 L144,738 L138,746" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M156,746 L148,750 L142,756 L136,764" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M152,776 L148,784 L145,792 L142,800" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M145,792 L140,800 L136,808" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M145,792 L150,800 L154,808" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M324,710 L326,728 L328,746 L330,762 L332,776 L334,788" fill="none" stroke="#cc3333" stroke-width="2" stroke-linecap="round"/>
+          <path d="M326,728 L334,732 L340,738 L346,746" fill="none" stroke="#cc3333" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M328,746 L336,750 L342,756 L348,764" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M332,776 L336,784 L339,792 L342,800" fill="none" stroke="#cc3333" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M339,792 L344,800 L348,808" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M339,792 L334,800 L330,808" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M228,442 L218,444 L210,448" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M240,442 L250,444 L258,448" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M235,515 L226,518 L218,522" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+          <path d="M248,515 L256,518 L264,522" fill="none" stroke="#cc3333" stroke-width="1" stroke-linecap="round"/>
+        </g>
+
+        <!-- === VEINS === -->
+        <g id="veinG" opacity=".85">
+          <path d="M250,355 L248,335 L246,315 L244,295 L244,275 L246,255 L248,235 L250,215 L252,195 L254,175 L252,158" fill="none" stroke="#4466cc" stroke-width="5" stroke-linecap="round"/>
+          <path d="M255,420 L258,450 L260,482 L262,515 L264,548 L266,580 L268,612 L270,640" fill="none" stroke="#4466cc" stroke-width="5" stroke-linecap="round"/>
+          <path d="M252,158 L258,138 L262,118 L265,100 L268,84 L270,72" fill="none" stroke="#4466cc" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M270,72 L275,64 L280,58" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M265,100 L272,92 L278,86" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M252,158 L242,140 L234,124 L228,110 L224,96 L222,84 L220,74" fill="none" stroke="#4466cc" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M220,74 L215,66 L210,60" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M228,110 L222,102 L216,96" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M268,84 L278,76 L288,70 L296,66" fill="none" stroke="#4466cc" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M224,96 L214,88 L204,82 L196,78" fill="none" stroke="#4466cc" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M265,100 L272,96 L280,92 L286,90" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M228,110 L220,106 L212,102 L206,100" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M252,158 L272,152 L296,148 L320,146 L342,148 L360,154 L374,164" fill="none" stroke="#4466cc" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M252,158 L232,152 L208,148 L184,146 L162,148 L144,154 L128,164" fill="none" stroke="#4466cc" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M272,152 L282,148 L292,146" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M232,152 L222,148 L212,146" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M374,164 L378,192 L380,224 L382,258 L384,292 L386,326 L388,358 L390,386 L392,410 L394,430 L396,448 L398,462" fill="none" stroke="#4466cc" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M384,292 L394,288 L402,286" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M388,358 L398,354 L406,354" fill="none" stroke="#4466cc" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M374,164 L382,190 L388,220 L392,252 L395,282 L398,312 L400,340 L402,365 L404,388" fill="none" stroke="#4466cc" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M392,252 L402,248 L410,246" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M386,326 L392,350 L398,372 L404,392 L408,410" fill="none" stroke="#4466cc" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M128,164 L124,192 L122,224 L120,258 L118,292 L116,326 L114,358 L112,386 L110,410 L108,430 L106,448 L104,462" fill="none" stroke="#4466cc" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M118,292 L108,288 L100,286" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M114,358 L104,354 L96,354" fill="none" stroke="#4466cc" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M128,164 L120,190 L114,220 L110,252 L107,282 L104,312 L102,340 L100,365 L98,388" fill="none" stroke="#4466cc" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M110,252 L100,248 L92,246" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M116,326 L110,350 L104,372 L98,392 L94,410" fill="none" stroke="#4466cc" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M246,315 L228,312 L212,311" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M244,275 L262,272 L278,271" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M244,295 L226,293 L210,292" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M248,235 L266,233 L280,232" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M212,311 L202,314 L194,318" fill="none" stroke="#4466cc" stroke-width=".8" stroke-linecap="round"/>
+          <path d="M278,271 L288,274 L296,278" fill="none" stroke="#4466cc" stroke-width=".8" stroke-linecap="round"/>
+          <path d="M255,548 L242,555 L228,562 L214,568 L202,572" fill="none" stroke="#5577dd" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M265,548 L278,555 L292,562 L306,568 L318,572" fill="none" stroke="#5577dd" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M228,562 L222,568 L218,574" fill="none" stroke="#5577dd" stroke-width="1" stroke-linecap="round"/>
+          <path d="M292,562 L298,568 L302,574" fill="none" stroke="#5577dd" stroke-width="1" stroke-linecap="round"/>
+          <path d="M260,548 L242,550 L222,552 L202,554 L184,556 L170,557" fill="none" stroke="#5577dd" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M202,554 L194,550 L188,548" fill="none" stroke="#5577dd" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M202,554 L196,558 L192,562" fill="none" stroke="#5577dd" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M270,548 L288,550 L308,552 L328,554 L346,556 L360,557" fill="none" stroke="#5577dd" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M328,554 L336,550 L342,548" fill="none" stroke="#5577dd" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M328,554 L334,558 L338,562" fill="none" stroke="#5577dd" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M270,640 L258,658 L242,674 L224,688 L206,700 L190,712 L178,724 L168,736 L160,748 L154,760 L150,772" fill="none" stroke="#4466cc" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M270,640 L282,658 L298,674 L316,688 L334,700 L350,712 L362,724 L372,736 L380,748 L386,760 L390,772" fill="none" stroke="#4466cc" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M178,724 L174,738 L170,752 L168,764 L165,776" fill="none" stroke="#4466cc" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M170,752 L164,756 L160,762" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M362,724 L366,738 L370,752 L372,764 L375,776" fill="none" stroke="#4466cc" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M370,752 L376,756 L380,762" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+        </g>
+
+        <!-- === PULMONARY === -->
+        <g id="pulmG" opacity=".75">
+          <path d="M228,375 L200,372 L172,370 L148,368 L128,370 L112,376 L100,384" fill="none" stroke="#4466cc" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M278,375 L306,372 L334,370 L358,368 L378,370 L394,376 L406,384" fill="none" stroke="#4466cc" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M148,368 L140,362 L134,358" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M128,370 L120,366 L114,364" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M112,376 L106,372 L102,370" fill="none" stroke="#4466cc" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M358,368 L366,362 L372,358" fill="none" stroke="#4466cc" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M378,370 L386,366 L392,364" fill="none" stroke="#4466cc" stroke-width="1" stroke-linecap="round"/>
+          <path d="M394,376 L400,372 L404,370" fill="none" stroke="#4466cc" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M100,400 L112,406 L128,408 L148,405 L172,400 L198,396 L220,392" fill="none" stroke="#cc4444" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M406,400 L394,406 L378,408 L358,405 L334,400 L308,396 L286,392" fill="none" stroke="#cc4444" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M128,408 L122,414 L118,418" fill="none" stroke="#cc4444" stroke-width="1" stroke-linecap="round"/>
+          <path d="M148,405 L142,412 L138,416" fill="none" stroke="#cc4444" stroke-width=".9" stroke-linecap="round"/>
+          <path d="M378,408 L384,414 L388,418" fill="none" stroke="#cc4444" stroke-width="1" stroke-linecap="round"/>
+          <path d="M358,405 L364,412 L368,416" fill="none" stroke="#cc4444" stroke-width=".9" stroke-linecap="round"/>
+          <ellipse cx="118" cy="388" rx="38" ry="56" fill="none" stroke="#5577aa" stroke-width=".8" stroke-dasharray="4,3" opacity=".25"/>
+          <text x="118" y="392" text-anchor="middle" font-size="6.5" fill="#6688aa" opacity=".35">PULMÓN IZQ</text>
+          <ellipse cx="388" cy="388" rx="38" ry="56" fill="none" stroke="#5577aa" stroke-width=".8" stroke-dasharray="4,3" opacity=".25"/>
+          <text x="388" y="392" text-anchor="middle" font-size="6.5" fill="#6688aa" opacity=".35">PULMÓN DER</text>
+        </g>
+
+        <!-- === CAPILLARIES === -->
+        <g id="capG" opacity=".5">
+          <g stroke-width=".55" stroke-linecap="round">
+            <line x1="210" y1="100" x2="200" y2="88" stroke="#aa6688"/><line x1="200" y1="88" x2="192" y2="80" stroke="#aa6688"/>
+            <line x1="192" y1="80" x2="186" y2="75" stroke="#886688"/><line x1="285" y1="92" x2="296" y1="80" stroke="#aa6688"/>
+            <line x1="296" y1="80" x2="306" y2="72" stroke="#886688"/><line x1="222" y1="74" x2="214" y2="66" stroke="#aa6688"/>
+            <line x1="214" y1="66" x2="206" y2="60" stroke="#886688"/><line x1="270" y1="72" x2="278" y2="64" stroke="#aa6688"/>
+            <line x1="278" y1="64" x2="286" y2="58" stroke="#886688"/>
+            <line x1="150" y1="492" x2="142" y2="500" stroke="#aa6688"/><line x1="142" y1="500" x2="136" y2="508" stroke="#886688"/>
+            <line x1="136" y1="508" x2="132" y2="516" stroke="#aa6688"/><line x1="320" y1="492" x2="328" y2="500" stroke="#aa6688"/>
+            <line x1="328" y1="500" x2="334" y2="508" stroke="#886688"/><line x1="334" y1="508" x2="338" y2="516" stroke="#aa6688"/>
+            <line x1="145" y1="563" x2="138" y2="568" stroke="#aa6688"/><line x1="138" y1="568" x2="132" y2="574" stroke="#886688"/>
+            <line x1="342" y1="563" x2="348" y2="568" stroke="#aa6688"/><line x1="348" y1="568" x2="354" y2="574" stroke="#886688"/>
+            <line x1="180" y1="562" x2="174" y2="570" stroke="#aa6688"/><line x1="174" y1="570" x2="170" y2="578" stroke="#886688"/>
+            <line x1="304" y1="568" x2="310" y2="576" stroke="#aa6688"/><line x1="310" y1="576" x2="314" y2="582" stroke="#886688"/>
+            <line x1="92" y1="546" x2="88" y2="554" stroke="#aa6688"/><line x1="88" y1="554" x2="84" y2="562" stroke="#886688"/>
+            <line x1="80" y1="550" x2="86" y2="558" stroke="#aa6688"/><line x1="376" y1="496" x2="380" y2="504" stroke="#aa6688"/>
+            <line x1="380" y1="504" x2="384" y2="512" stroke="#886688"/><line x1="388" y1="500" x2="382" y2="508" stroke="#aa6688"/>
+            <line x1="132" y1="764" x2="136" y2="772" stroke="#aa6688"/><line x1="136" y1="772" x2="142" y2="778" stroke="#886688"/>
+            <line x1="150" y1="764" x2="146" y2="772" stroke="#aa6688"/><line x1="146" y1="772" x2="140" y2="778" stroke="#886688"/>
+            <line x1="352" y1="764" x2="348" y2="772" stroke="#aa6688"/><line x1="348" y1="772" x2="342" y2="778" stroke="#886688"/>
+            <line x1="334" y1="764" x2="338" y2="772" stroke="#aa6688"/><line x1="338" y1="772" x2="344" y2="778" stroke="#886688"/>
+          </g>
+        </g>
+
+        <!-- === HÍGADO (lado izquierdo visual / cuadrante derecho anatómico) === -->
+        <g id="liverG" opacity=".7">
+          <path d="M130,440 C140,430 155,425 170,425 C185,425 200,430 210,440
+                   C218,450 222,465 220,480 C218,495 210,508 198,518
+                   C186,528 170,532 155,530 C140,528 128,520 122,508
+                   C116,496 118,482 124,470 C128,460 128,450 130,440 Z"
+                fill="url(#liverGrad)" stroke="#b87333" stroke-width="1.2" filter="url(#gH)"/>
+          <ellipse cx="155" cy="470" rx="28" ry="22" fill="url(#liverGrad)" stroke="#b87333" stroke-width="1" opacity=".8"/>
+          <ellipse cx="195" cy="485" rx="18" ry="16" fill="url(#liverGrad)" stroke="#b87333" stroke-width="1" opacity=".8"/>
+          <path d="M175,515 L175,535 L185,548 L195,558" fill="none" stroke="#5577dd" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+          <path d="M190,435 L195,425 L202,418" fill="none" stroke="#cc3333" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+          <path d="M155,515 L150,530 L144,542 L136,552" fill="none" stroke="#ddaa44" stroke-width="1.8" stroke-linecap="round" opacity=".8" stroke-dasharray="3,2"/>
+          <ellipse cx="130" cy="500" rx="8" ry="12" fill="#ddaa44" stroke="#b88844" stroke-width="1" opacity=".9"/>
+          <g opacity=".15" stroke="#885522" stroke-width=".5" fill="none">
+            <path d="M145,455 Q155,465 165,455"/>
+            <path d="M160,465 Q170,475 180,465"/>
+            <path d="M175,475 Q185,485 195,475"/>
+            <path d="M150,490 Q160,500 170,490"/>
+            <path d="M170,500 Q180,510 190,500"/>
+          </g>
+          <text x="170" y="475" text-anchor="middle" font-size="7" fill="#ffddaa" opacity=".8" font-weight="bold">HÍGADO</text>
+          <text x="170" y="485" text-anchor="middle" font-size="5.5" fill="#ccaa88" opacity=".7">~1.5 kg</text>
+        </g>
+
+        <!-- FLOW DOTS -->
+        <g id="flowG">
+          <circle r="3" fill="#ff6666" filter="url(#gR)"><animateMotion dur="9s" repeatCount="indefinite" path="M240,350 L240,326 L236,312 L226,300 L214,293 L216,312 L220,338 L224,370 L228,405 L230,442 L232,478 L235,515 L238,552 L240,588 L242,625 L232,644 L218,660 L202,674 L186,686 L172,698 L160,710 L150,724 L142,738 L136,752 L132,764"/></circle>
+          <circle r="3" fill="#ff6666" filter="url(#gR)"><animateMotion dur="9s" repeatCount="indefinite" begin="3s" path="M240,350 L240,326 L236,312 L226,300 L214,293 L216,312 L220,338 L224,370 L228,405 L230,442 L232,478 L235,515 L238,552 L240,588 L242,625 L252,644 L266,660 L282,674 L298,686 L312,698 L324,710 L334,724 L342,738 L348,752 L352,764"/></circle>
+          <circle r="2.5" fill="#ff6666" filter="url(#gR)"><animateMotion dur="7s" repeatCount="indefinite" path="M214,293 L196,286 L176,278 L154,272 L134,268 L116,268 L100,272 L86,280 L82,308 L80,340 L78,372 L76,405 L75,435 L74,462 L74,486 L76,506 L80,522 L86,536 L92,546"/></circle>
+          <circle r="2.5" fill="#ff6666" filter="url(#gR)"><animateMotion dur="7s" repeatCount="indefinite" begin="2s" path="M272,254 L288,246 L308,238 L330,230 L350,226 L368,226 L382,230 L386,258 L388,290 L390,322 L392,355 L393,385 L394,412 L394,436 L392,456 L388,472 L382,486 L376,496"/></circle>
+          <circle r="2" fill="#ff6666" filter="url(#gR)"><animateMotion dur="5s" repeatCount="indefinite" path="M272,254 L278,232 L282,210 L286,188 L288,168 L290,148 L288,130 L285,115 L280,102"/></circle>
+          <circle r="2" fill="#ff6666" filter="url(#gR)"><animateMotion dur="5s" repeatCount="indefinite" begin="1s" path="M244,268 L238,250 L232,232 L228,214 L224,196 L222,178 L220,162 L218,148 L215,135 L212,122 L210,110 L208,100"/></circle>
+          <circle r="2.5" fill="#6688ff" filter="url(#gB)"><animateMotion dur="10s" repeatCount="indefinite" path="M132,764 L136,752 L150,772 L142,738 L150,724 L160,710 L172,698 L186,686 L202,674 L218,660 L232,644 L242,625 L270,640 L268,612 L266,580 L264,548 L262,515 L260,482 L258,450 L255,420 L250,355 L248,335 L246,315 L244,295 L244,275 L246,255 L248,235 L250,215 L252,195 L254,175 L252,158"/></circle>
+          <circle r="2.5" fill="#6688ff" filter="url(#gB)"><animateMotion dur="10s" repeatCount="indefinite" begin="3s" path="M352,764 L348,752 L375,776 L342,738 L334,724 L324,710 L312,698 L298,686 L282,678 L266,660 L252,644 L242,625 L270,640 L268,612 L266,580 L264,548 L262,515 L260,482 L258,450 L255,420 L250,355 L248,335 L246,315 L244,295 L244,275 L246,255 L248,235 L250,215 L252,195 L254,175 L252,158"/></circle>
+          <circle r="2" fill="#6688ff" filter="url(#gB)"><animateMotion dur="8s" repeatCount="indefinite" path="M92,546 L98,522 L106,462 L110,410 L112,386 L114,358 L116,326 L118,292 L120,258 L122,224 L124,192 L128,164 L144,154 L162,148 L184,146 L208,148 L232,152 L252,158 L250,280 L246,315 L248,335 L250,355"/></circle>
+          <circle r="2" fill="#6688ff" filter="url(#gB)"><animateMotion dur="8s" repeatCount="indefinite" begin="2s" path="M376,496 L382,486 L388,456 L392,410 L394,386 L396,358 L398,326 L400,292 L402,258 L404,224 L406,192 L408,164 L390,154 L368,148 L346,146 L324,148 L304,154 L286,164 L252,158 L250,280 L246,315 L248,335 L250,355"/></circle>
+        </g>
+
+        <!-- LABELS -->
+        <g id="labG" font-size="6.5" fill="#aaa" opacity=".55">
+          <text x="295" y="228">A. Carótida Der.</text>
+          <text x="158" y="198">A. Carótida Izq.</text>
+          <text x="300" y="244">A. Subclavia Der.</text>
+          <text x="108" y="280">A. Subclavia Izq.</text>
+          <text x="250" y="302">Arco Aórtico</text>
+          <text x="278" y="462">V. Cava Inf.</text>
+          <text x="268" y="208">V. Cava Sup.</text>
+          <text x="112" y="568">A. Renal</text>
+          <text x="352" y="568">A. Renal</text>
+          <text x="268" y="690">A. Ilíaca Der.</text>
+          <text x="142" y="690">A. Ilíaca Izq.</text>
+          <text x="170" y="748">A. Femoral</text>
+          <text x="335" y="748">A. Femoral</text>
+          <text x="88" y="372">A. Pulmonar</text>
+          <text x="410" y="402">V. Pulmonar</text>
+          <text x="118" y="496">A. Celíaca</text>
+          <text x="310" y="570">A. Mesentérica</text>
+          <text x="58" y="370">A. Braquial</text>
+          <text x="410" y="370">A. Braquial</text>
+          <text x="148" y="492">Gástrica</text>
+          <text x="142" y="576">Segmentarias</text>
+          <text x="370" y="576">Segmentarias</text>
+          <text x="186" y="574">A. Mes. Inf.</text>
+          <text x="298" y="630">A. Prof. Fem.</text>
+          <text x="138" y="630">A. Prof. Fem.</text>
+          <text x="395" y="510">A. Radial</text>
+          <text x="52" y="588">A. Cubital</text>
+          <text x="282" y="300">A. Toracoacr.</text>
+          <text x="178" y="300">A. Mam. Int.</text>
+          <text x="158" y="352">A. Toracoacr.</text>
+          <text x="200" y="448">A. Intercostal</text>
+          <text x="280" y="452">A. Intercostal</text>
+          <text x="290" y="280">V. Mam. Int.</text>
+          <text x="170" y="362">V. Mam. Int.</text>
+          <text x="405" y="370">V. Cefálica</text>
+          <text x="42" y="390">V. Cefálica</text>
+          <text x="410" y="420">V. Basílica</text>
+          <text x="38" y="420">V. Basílica</text>
+          <text x="280" y="278">V. Intercostal</text>
+          <text x="190" y="296">V. Intercostal</text>
+          <text x="148" y="578">V. Renal</text>
+          <text x="370" y="578">V. Renal</text>
+          <text x="218" y="578">V. Portal</text>
+          <text x="302" y="578">V. Portal</text>
+          <text x="202" y="698">A. Ilíaca Int.</text>
+          <text x="300" y="698">A. Ilíaca Int.</text>
+          <text x="150" y="760">V. Safena</text>
+          <text x="378" y="760">V. Safena</text>
+          <text x="136" y="805">A. Tibiales</text>
+          <text x="338" y="805">A. Tibiales</text>
+          <text x="265" y="372">A. Pulmonar</text>
+          <text x="200" y="372">A. Pulmonar</text>
+          <text x="170" y="475" font-size="6" fill="#ffddaa" opacity=".7">Hígado</text>
+        </g>
+
+        <!-- HEART -->
+        <g id="heartG" filter="url(#gH)">
+          <path d="M222,345 C212,334 200,340 196,352 C192,365 195,380 204,392
+          C214,405 228,418 240,435 C252,418 266,405 276,392
+          C285,380 288,365 284,352 C280,340 268,334 258,345
+          C252,352 246,356 240,358 C234,356 228,352 222,345 Z"
+          fill="url(#hg)" stroke="#ff4444" stroke-width="1.4" opacity=".85"/>
+          <line x1="240" y1="356" x2="240" y2="425" stroke="#aa1111" stroke-width="1" opacity=".35"/>
+          <line x1="205" y1="378" x2="275" y2="378" stroke="#aa1111" stroke-width="1" opacity=".35"/>
+          <text x="240" y="398" text-anchor="middle" font-size="7.5" fill="#ff8888" opacity=".5">CORAZÓN</text>
+        </g>
+
+        <!-- HEARTBEAT -->
+        <g id="hbG">
+          <circle cx="240" cy="390" r="0" fill="none" stroke="#ff4444" stroke-width="1" opacity="0">
+            <animate attributeName="r" values="0;55;0" dur="1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values=".5;0;0" dur="1s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- FRACTAL OVERLAY -->
+        <g id="fracG" opacity="0" style="pointer-events:none">
+          <rect width="480" height="780" fill="#0a0a1a"/>
+          <g id="fracC"></g>
+        </g>
+
+        <line id="guideLine" x1="8" y1="752" x2="472" y2="752" fill="none" stroke="#88aacc" stroke-width="1.2" stroke-dasharray="8,6" opacity=".55" pointer-events="none"/>
+      </g>
+    </svg>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="ctrl">
+    <h2>🎛️ Panel de Control</h2>
+    <div class="zi">
+      <div class="zn" id="zn">🧍 Cuerpo Completo</div>
+      <div class="zd" id="zd">Vista general con todas las ramificaciones</div>
+    </div>
+    <div class="zs">
+      <label>🔬 Microscopio óptico: <span id="zv">1.0x</span></label>
+      <input type="range" id="zs" min="0" max="100" value="0" oninput="doZoom(this.value)">
+      <div class="zl"><span>Global</span><span>Cabeza</span><span>Tórax</span><span>Corazón</span><span>Mano</span><span>Órgano</span><span>Arteriola</span><span>Capilar</span><span>Fractal ∞</span></div>
+      <div id="emWrap" class="em-wrap" aria-hidden="true">
+        <a class="bt bt-link bt-em" href="fractal_sistema_circulatorio_cuerpo.html">🔬 Microscopio electrónico</a>
+      </div>
+    </div>
+    <div class="leg">
+      <div class="li" data-t="artG"><div class="ld" style="background:#cc3333"></div>Arterias</div>
+      <div class="li" data-t="veinG"><div class="ld" style="background:#4466cc"></div>Venas</div>
+      <div class="li" data-t="pulmG"><div class="ld" style="background:linear-gradient(90deg,#4466cc,#cc4444)"></div>Pulmonar</div>
+      <div class="li" data-t="capG"><div class="ld" style="background:#aa6688"></div>Capilares</div>
+      <div class="li" data-t="liverG"><div class="ld" style="background:#b87333"></div>Hígado</div>
+      <div class="li" data-t="flowG"><div class="ld" style="background:linear-gradient(90deg,#ff6666,#6688ff)"></div>Flujo</div>
+      <div class="li" data-t="labG"><div class="ld" style="background:#aaa"></div>Etiquetas</div>
+    </div>
+    <div class="bg">
+      <button class="bt on" id="bf" onclick="togFlow()">⏸ Pausar Flujo</button>
+      <button class="bt on" id="bh" onclick="togHeart()">💓 Latido</button>
+      <button class="bt" onclick="resetAll()">🔄 Restablecer</button>
+    </div>
+    <div class="pl"><div class="pd"></div><span class="pt">FC: <span id="hr">72</span> lpm | PA: <span id="bp">120/80</span></span></div>
+    <div class="ib" id="ib">
+      <h3>📋 Información</h3>
+      <p>Usa el microscopio óptico para explorar de forma progresiva: troncos → ramas → arteriolas → capilares. Al máximo (21×) puedes abrir el microscopio electrónico para la vista fractal del cuerpo.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+let fOn=true,hOn=true,zv=0,af=null;
+let panX=0,panY=0,vbPanBase=null;
+let dragPan=false,panPtrId=null,lastPx=0,lastPy=0;
+const Z=[
+{n:'🧍 Cuerpo Completo',d:'Sistema circulatorio completo con todas las ramificaciones principales',vb:[0,0,480,780]},
+{n:'🧠 Cabeza y Cuello',d:'Carótidas, yugulares, arterias faciales y temporales',vb:[170,55,140,130]},
+{n:'🫁 Tórax Superior',d:'Arco aórtico, grandes vasos, intercostales',vb:[160,215,160,155]},
+{n:'❤️ Corazón',d:'Cámaras, válvulas, coronarias',vb:[195,310,90,125]},
+{n:'🫀 Abdomen',d:'Aorta abdominal, celíaca, mesentéricas, renales, hígado',vb:[100,430,220,175]},
+{n:'✋ Mano / Brazo',d:'Braquial, radial, cubital, cefálica, basílica',vb:[50,235,120,300]},
+{n:'🫁 Hígado',d:'Ramas segmentarias hepáticas, vena porta, conducto biliar',vb:[110,420,120,130]},
+{n:'🔬 Arteriola',d:'Microvasculatura y transición capilar',vb:[160,490,50,50]},
+{n:'🧬 Capilar',d:'Intercambio celular, glóbulos rojos',vb:[185,505,22,22]},
+{n:'🌀 Fractal Vascular',d:'Autosimilitud infinita — cada punto es un sistema completo',vb:[0,0,480,780],f:1}
+];
+
+document.querySelectorAll('.li').forEach(el=>{el.classList.add('active');el.addEventListener('click',()=>{el.classList.toggle('active');const t=el.dataset.t;document.getElementById(t).style.opacity=el.classList.contains('active')?(t==='flowG'?'1':'.9'):.03;})});
+
+function canPan(){
+return zv<90;
+}
+
+function setViewBoxPanned(base){
+if(!base)return;
+let x=base[0]+panX,y=base[1]+panY,w=base[2],h=base[3];
+x=Math.max(0,Math.min(480-w,x));
+y=Math.max(0,Math.min(780-h,y));
+panX=x-base[0];
+panY=y-base[1];
+document.getElementById('svg').setAttribute('viewBox',[x,y,w,h].map(v=>Number(v.toFixed(2))).join(' '));
+}
+
+function syncPanCursor(){
+const el=document.getElementById('svg');
+const ok=canPan();
+el.classList.toggle('svg-pan',ok);
+if(!ok){el.classList.remove('svg-grabbing');dragPan=false;}
+}
+
+function syncElectronMicroBtn(){
+const wrap=document.getElementById('emWrap');
+const show=zv>=100;
+wrap.classList.toggle('visible',show);
+wrap.setAttribute('aria-hidden',show?'false':'true');
+}
+
+function applyFracAndView(){
+const idx=Math.min(Math.floor(zv/11.11),Z.length-1);
+const z=Z[idx];
+const isFrac=z.f||zv>=90;
+
+if(isFrac){
+vbPanBase=null;
+document.getElementById('fracG').setAttribute('opacity','1');
+document.getElementById('flowG').style.opacity='.1';
+document.getElementById('labG').style.opacity='.05';
+document.getElementById('svg').setAttribute('viewBox','0 0 480 780');
+drawFractal();
+}else{
+document.getElementById('fracG').setAttribute('opacity','0');
+document.getElementById('flowG').style.opacity='1';
+document.getElementById('labG').style.opacity='.55';
+
+let vb;
+if(zv<11.11){
+const t=zv/11.11;
+vb=iVB(Z[0].vb,Z[1].vb,t);
+}else if(zv<88.88){
+const step=Math.floor((zv-11.11)/11.11);
+const localT=((zv-11.11)%11.11)/11.11;
+const z1=Z[1+step];
+const z2=Z[Math.min(2+step,8)];
+vb=iVB(z1.vb,z2.vb,localT);
+}else{
+const t=(zv-88.88)/11.12;
+vb=iVB(Z[8].vb,Z[9].vb,t);
+}
+vbPanBase=vb;
+setViewBoxPanned(vbPanBase);
+cancelAnimationFrame(af);
+}
+syncPanCursor();
+}
+
+function doZoom(v){
+panX=panY=0;
+zv=+v;
+const idx=Math.min(Math.floor(zv/11.11),Z.length-1);
+const z=Z[idx];
+document.getElementById('zv').textContent=(1+zv/5).toFixed(1)+'x';
+document.getElementById('zn').textContent=z.n;
+document.getElementById('zd').textContent=z.d;
+
+applyFracAndView();
+syncElectronMicroBtn();
+updateInfo(z);
+}
+
+function iVB(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t,a[3]+(b[3]-a[3])*t]}
+
+function updateInfo(z){
+const b=document.getElementById('ib');
+if(z.f||zv>=80){
+b.querySelector('h3').textContent='🌀 Fractal Vascular Infinito';
+b.querySelector('p').textContent='El sistema vascular es un fractal biológico: cada arteria se divide en arteriolas que se dividen en capilares, repitiendo el mismo patrón a escalas diferentes. Este diseño maximiza la superficie de intercambio (~700 m² de capilares) minimizando la distancia de difusión. Cada punto luminoso contiene una versión miniatura del sistema completo — infinitamente.';
+}else if(zv>=60){
+b.querySelector('h3').textContent='🧬 Nivel Capilar';
+b.querySelector('p').textContent='Los capilares miden 5-10μm (un glóbulo rojo pasa de uno en uno). La pared tiene solo una célula de espesor (endotelio). O₂ y CO₂ cruzan por difusión simple. El cuerpo tiene ~10 mil millones de capilares, totalizando ~700 m² de superficie.';
+}else if(zv>=45){
+b.querySelector('h3').textContent='🔬 Arteriolas y Transición';
+b.querySelector('p').textContent='Las arteriolas (10-100μm) regulan el flujo mediante músculo liso. Son las "llaves" de la presión arterial. La resistencia periférica total se determina aquí. La transición arteriola→capilar se llama esfínter precapilar.';
+}else{
+b.querySelector('h3').textContent='📋 '+z.n;
+b.querySelector('p').textContent=z.d;
+}
+}
+
+// ===== FRACTAL =====
+function drawFractal(){
+const fc=document.getElementById('fracC');fc.innerHTML='';
+buildVascular(fc,240,390,110,0,8,0);
+animatePulse();
+}
+
+function buildVascular(p,x,y,len,ang,dep,gen){
+if(dep<=0||len<1.2)return;
+const ex=x+len*Math.cos(ang),ey=y+len*Math.sin(ang);
+const isA=Math.sin(ang+dep*.4)>.15;
+const r=isA?180+dep*8:50+dep*10;
+const g=isA?40+dep*6:70+dep*7;
+const b=isA?40+dep*6:180+dep*5;
+const a=.25+dep*.09;
+
+const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+l.setAttribute('x1',x);l.setAttribute('y1',y);l.setAttribute('x2',ex);l.setAttribute('y2',ey);
+l.setAttribute('stroke',`rgb(${r},${g},${b})`);
+l.setAttribute('stroke-width',Math.max(.4,dep*1.1));
+l.setAttribute('stroke-linecap','round');l.setAttribute('opacity',a);
+p.appendChild(l);
+
+if(dep<=4){
+const d=document.createElementNS('http://www.w3.org/2000/svg','circle');
+d.setAttribute('cx',ex);d.setAttribute('cy',ey);
+d.setAttribute('r',Math.max(.6,2.2-dep*.4));
+d.setAttribute('fill',`rgb(${r},${g},${b})`);
+d.setAttribute('opacity',(a+.25).toFixed(2));
+p.appendChild(d);
+if(dep>=1&&len>6)buildMini(p,ex,ey,len*.12,ang,Math.max(1,dep-3),gen+1);
+}
+
+const sp=.35+dep*.07;
+const n=dep>5?3:2;
+const rat=dep>5?[.7,.52,.42]:[.72,.55];
+for(let i=0;i<n;i++){
+const na=ang+(i-(n-1)/2)*sp+(Math.random()-.5)*.12;
+buildVascular(p,ex,ey,len*rat[i],na,dep-1,gen);
+}
+}
+
+function buildMini(p,x,y,len,ang,dep,gen){
+if(dep<=0||len<1)return;
+const ex=x+len*Math.cos(ang),ey=y+len*Math.sin(ang);
+const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+l.setAttribute('x1',x);l.setAttribute('y1',y);l.setAttribute('x2',ex);l.setAttribute('y2',ey);
+l.setAttribute('stroke','rgba(255,90,80,.35)');l.setAttribute('stroke-width','.45');
+l.setAttribute('stroke-linecap','round');p.appendChild(l);
+
+const d=document.createElementNS('http://www.w3.org/2000/svg','circle');
+d.setAttribute('cx',ex);d.setAttribute('cy',ey);d.setAttribute('r','.8');
+d.setAttribute('fill','#ff7766');d.setAttribute('opacity','.5');p.appendChild(d);
+
+for(let i=0;i<2;i++){
+const na=ang+(i-.5)*.55;
+buildMini(p,ex,ey,len*.55,na,dep-1,gen+1);
+}
+}
+
+function animatePulse(){
+const dots=document.querySelectorAll('#fracC circle');
+let t=0;
+function pu(){
+t+=.025;
+dots.forEach((d,i)=>{d.setAttribute('opacity',(.25+Math.sin(t+i*.18)*.25).toFixed(2));});
+af=requestAnimationFrame(pu);
+}
+pu();
+}
+
+// ===== TOGGLES =====
+function togFlow(){fOn=!fOn;document.getElementById('flowG').style.display=fOn?'':'none';const b=document.getElementById('bf');b.classList.toggle('on',fOn);b.textContent=fOn?'⏸ Pausar Flujo':'▶ Reanudar';}
+function togHeart(){hOn=!hOn;document.getElementById('hbG').style.display=hOn?'':'none';const b=document.getElementById('bh');b.classList.toggle('on',hOn);b.textContent=hOn?'💓 Latido':'💓 OFF';if(hOn)startHB();}
+function startHB(){if(!hOn)return;const h=document.getElementById('heartG');h.style.transition='transform .14s';h.style.transform='scale(1.08)';setTimeout(()=>{h.style.transform='scale(.96)';setTimeout(()=>{h.style.transform='scale(1)';if(hOn)setTimeout(startHB,580);},140);},140);}
+function resetAll(){document.getElementById('zs').value=0;doZoom(0);fOn=hOn=true;document.getElementById('flowG').style.display='';document.getElementById('hbG').style.display='';document.getElementById('bf').classList.add('on');document.getElementById('bf').textContent='⏸ Pausar Flujo';document.getElementById('bh').classList.add('on');document.getElementById('bh').textContent='💓 Latido';document.querySelectorAll('.li').forEach(e=>{e.classList.add('active');document.getElementById(e.dataset.t).style.opacity='';});startHB();}
+
+// ===== PAN (mano) =====
+const svgEl=document.getElementById('svg'),tip=document.getElementById('tip');
+
+function clientToSvg(svg,cx,cy){
+const p=svg.createSVGPoint();
+p.x=cx;p.y=cy;
+const m=svg.getScreenCTM();
+if(!m)return{x:0,y:0};
+const i=p.matrixTransform(m.inverse());
+return{x:i.x,y:i.y};
+}
+
+svgEl.addEventListener('pointerdown',e=>{
+if(!canPan()||e.button!==0)return;
+dragPan=true;
+panPtrId=e.pointerId;
+lastPx=e.clientX;
+lastPy=e.clientY;
+svgEl.classList.add('svg-grabbing');
+try{svgEl.setPointerCapture(e.pointerId);}catch(_){}
+tip.classList.remove('show');
+e.preventDefault();
+});
+
+function endPan(e){
+if(!dragPan)return;
+dragPan=false;
+svgEl.classList.remove('svg-grabbing');
+if(panPtrId!=null){
+try{svgEl.releasePointerCapture(panPtrId);}catch(_){}
+panPtrId=null;
+}
+}
+
+svgEl.addEventListener('pointerup',endPan);
+svgEl.addEventListener('pointercancel',endPan);
+svgEl.addEventListener('lostpointercapture',()=>{dragPan=false;svgEl.classList.remove('svg-grabbing');panPtrId=null;});
+
+svgEl.addEventListener('pointermove',e=>{
+if(!dragPan||!vbPanBase)return;
+const r=svgEl.getBoundingClientRect();
+const vb=svgEl.viewBox.baseVal;
+const dx=(e.clientX-lastPx)*(vb.width/Math.max(r.width,1));
+const dy=(e.clientY-lastPy)*(vb.height/Math.max(r.height,1));
+lastPx=e.clientX;
+lastPy=e.clientY;
+panX-=dx;
+panY-=dy;
+setViewBoxPanned(vbPanBase);
+e.preventDefault();
+});
+
+// ===== TOOLTIP =====
+svgEl.addEventListener('mousemove',e=>{
+if(dragPan)return;
+const r=svgEl.getBoundingClientRect();
+const {x:mx,y:my}=clientToSvg(svgEl,e.clientX,e.clientY);
+let t='';
+function d(x1,y1,x2,y2){return Math.sqrt((x1-x2)**2+(y1-y2)**2)}
+if(d(mx,my,240,390)<22)t='❤️ <b>Corazón</b><br>4 cámaras, ~100K latidos/día, 5L/min';
+else if(d(mx,my,214,293)<12)t='🔴 <b>Arco Aórtico</b><br>Principal arteria, ~2.5cm diámetro';
+else if(d(mx,my,250,355)<12)t='🔵 <b>V. Cava Superior</b><br>Retorna sangre de torso superior';
+else if(d(mx,my,255,548)<12)t='🔵 <b>V. Cava Inferior</b><br>Retorna sangre de torso inferior';
+else if(d(mx,my,118,388)<32)t='🫁 <b>Pulmón Izq.</b><br>2 lóbulos, intercambio gaseoso';
+else if(d(mx,my,388,388)<32)t='🫁 <b>Pulmón Der.</b><br>3 lóbulos, intercambio gaseoso';
+else if(d(mx,my,240,80)<32)t='🧠 <b>Cabeza</b><br>Carótidas + vertebrales irrigan el cerebro';
+else if(d(mx,my,242,625)<12)t='🔴 <b>Bifurcación Aórtica</b><br>L4-L5, se divide en ilíacas comunes';
+else if(d(mx,my,92,546)<10)t='🔴 <b>Arco Palmar</b><br>Anastomosis radial-cubital';
+else if(d(mx,my,376,496)<10)t='🔴 <b>Arco Palmar Der.</b><br>Red arterial de la mano';
+else if(d(mx,my,170,470)<35)t='🟤 <b>Hígado</b><br>~1.5 kg, filtra sangre, produce bilis';
+if(t){tip.innerHTML=t;tip.classList.add('show');tip.style.left=(e.clientX-r.left+14)+'px';tip.style.top=(e.clientY-r.top-8)+'px';}
+else tip.classList.remove('show');
+});
+svgEl.addEventListener('mouseleave',()=>{tip.classList.remove('show');endPan();});
+
+// ===== VITALS =====
+setInterval(()=>{
+if(zv<80){
+document.getElementById('hr').textContent=72+Math.floor(Math.random()*5-2);
+document.getElementById('bp').textContent=`${120+Math.floor(Math.random()*4-2)}/${80+Math.floor(Math.random()*3-1)}`;
+}else{document.getElementById('hr').textContent='∞';document.getElementById('bp').textContent='∞/∞';}
+},2000);
+
+setTimeout(startHB,500);
+doZoom(0);
+console.log('🫀 Sistema Circulatorio Fractal Progresivo — Cargado');
+</script>
+
+</body>
+</html>

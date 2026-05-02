@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fractal — sistema circulatorio (cuerpo)</title>
+<style>
+:root {
+  --color-text-primary:#1a1a1a;
+  --color-text-secondary:#555;
+  --color-border-secondary:#ccc;
+  --color-border-tertiary:#ddd;
+  --color-background-secondary:#f5f5f5;
+  --color-background-tertiary:#ebebeb;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { min-height:100vh; }
+body {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:20px 12px;
+  background:#e8e8ee;
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.page-wrap {
+  width:100%;
+  max-width:660px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.bar { width:100%; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:6px 4px; border-bottom:0.5px solid var(--color-border-tertiary); }
+label { font-size:12px; color:var(--color-text-secondary); white-space:nowrap; }
+.val { font-size:12px; font-weight:500; color:var(--color-text-primary); min-width:48px; }
+button { font-size:12px; padding:4px 12px; border:0.5px solid var(--color-border-secondary); border-radius:6px; background:var(--color-background-secondary); color:var(--color-text-primary); cursor:pointer; }
+button:hover { background:var(--color-background-tertiary); }
+#status { font-size:11px; color:var(--color-text-secondary); padding:3px 4px 4px; width:100%; }
+canvas { display:block; border-radius:10px; max-width:100%; height:auto; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+</style>
+</head>
+<body>
+<main class="page-wrap">
+
+<h2 class="sr-only">Fractal del sistema circulatorio dentro de silueta humana</h2>
+
+<div class="bar">
+  <button id="btnGen">▶ Generar</button>
+  <button id="btnReset">↺ Reset</button>
+  <label>Puntos:</label>
+  <input type="range" id="sN" min="1000" max="200000" step="1000" value="30000" style="width:110px">
+  <span class="val" id="oN">30,000</span>
+  <label>Zoom:</label>
+  <button id="bZI">＋</button>
+  <span class="val" id="oZ">1×</span>
+  <button id="bZO">－</button>
+  <button id="btnC">Centrar</button>
+</div>
+<div id="status">Presiona ▶ Generar para ver el fractal</div>
+<canvas id="cv"></canvas>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+cv.width = 660;
+cv.height = 600;
+
+// IFS diseñado para llenar un cuerpo humano desde el corazón
+// Coordenadas normalizadas: centro cuerpo = (0,0), altura total ~2 unidades
+// Corazón aprox en (0, 0.3)
+const IFS = [
+  // Tronco principal - aorta descendente
+  {a:0.05, b:0.0,  c:0.0,  d:0.85, e:0.0,   f:-0.3,  p:0.08, type:'art'},
+  // Rama izquierda principal (lado derecho del cuerpo)
+  {a:0.45, b:-0.35,c:0.35, d:0.45, e:-0.25, f:0.1,   p:0.12, type:'art'},
+  // Rama derecha principal (lado izquierdo del cuerpo)
+  {a:0.45, b:0.35, c:-0.35,d:0.45, e:0.25,  f:0.1,   p:0.12, type:'ven'},
+  // Pierna izquierda
+  {a:0.35, b:0.1,  c:-0.1, d:0.6,  e:-0.18, f:-0.85, p:0.10, type:'art'},
+  // Pierna derecha
+  {a:0.35, b:-0.1, c:0.1,  d:0.6,  e:0.18,  f:-0.85, p:0.10, type:'ven'},
+  // Brazo izquierdo
+  {a:0.3,  b:-0.5, c:0.5,  d:0.3,  e:-0.55, f:0.35,  p:0.08, type:'art'},
+  // Brazo derecho
+  {a:0.3,  b:0.5,  c:-0.5, d:0.3,  e:0.55,  f:0.35,  p:0.08, type:'ven'},
+  // Cabeza / cuello
+  {a:0.25, b:0.0,  c:0.0,  d:0.25, e:0.0,   f:0.85,  p:0.06, type:'art'},
+  // Capilar fino izquierdo
+  {a:0.2,  b:-0.2, c:0.2,  d:0.2,  e:-0.12, f:0.0,   p:0.07, type:'cap'},
+  // Capilar fino derecho
+  {a:0.2,  b:0.2,  c:-0.2, d:0.2,  e:0.12,  f:0.0,   p:0.07, type:'cap'},
+  // Ramificación capilar baja
+  {a:0.15, b:0.0,  c:0.0,  d:0.4,  e:0.0,   f:-0.5,  p:0.07, type:'cap'},
+  // Contracción al corazón
+  {a:0.1,  b:0.0,  c:0.0,  d:0.1,  e:0.0,   f:0.3,   p:0.05, type:'art'},
+];
+
+function iterIFS(x, y){
+  const r = Math.random();
+  let cum = 0;
+  for(const f of IFS){
+    cum += f.p;
+    if(r < cum){
+      return {
+        x: f.a*x + f.b*y + f.e,
+        y: f.c*x + f.d*y + f.f,
+        type: f.type
+      };
+    }
+  }
+  const f = IFS[IFS.length-1];
+  return {x: f.a*x+f.b*y+f.e, y: f.c*x+f.d*y+f.f, type:'cap'};
+}
+
+// Silueta del cuerpo humano como path en coordenadas canvas
+// El cuerpo se mapea: x en [−0.8, 0.8], y en [−1.1, 1.0]
+// Canvas: cx=330, cy=300, scaleX=180, scaleY=220
+const BODY_CX = 330, BODY_CY = 300;
+const BODY_SX = 175, BODY_SY = 215;
+
+function wToC(wx, wy){
+  return [BODY_CX + wx*BODY_SX, BODY_CY - wy*BODY_SY];
+}
+
+function drawBody(){
+  ctx.save();
+  // Silueta humana con bezier curves
+  ctx.beginPath();
+  // Cabeza
+  ctx.arc(BODY_CX, BODY_CY - 0.85*BODY_SY, 38, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(30,15,20,0.95)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(100,60,70,0.6)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // Cuello + torso + caderas + piernas
+  ctx.beginPath();
+  const pts = [
+    // cuello izq
+    [-0.12, 0.58], [-0.18, 0.45],
+    // hombro izq
+    [-0.42, 0.38], [-0.5, 0.25],
+    // brazo izq borde exterior
+    [-0.52, 0.0], [-0.48, -0.18],
+    // codo izq
+    [-0.44, -0.28], [-0.42, -0.38],
+    // mano izq
+    [-0.38, -0.52], [-0.32, -0.55],
+    // muñeca sube
+    [-0.3, -0.42], [-0.28, -0.3],
+    // axila izq
+    [-0.26, -0.1], [-0.24, 0.1],
+    // cintura izq
+    [-0.22, -0.05], [-0.24, -0.18],
+    // cadera izq
+    [-0.28, -0.32], [-0.26, -0.44],
+    // muslo izq exterior
+    [-0.24, -0.55], [-0.22, -0.72],
+    // rodilla izq
+    [-0.2, -0.82], [-0.19, -0.92],
+    // pierna izq
+    [-0.18, -1.02], [-0.16, -1.08],
+    // pie izq
+    [-0.08, -1.1], [0.0, -1.1],
+    // pie der
+    [0.08, -1.1], [0.16, -1.08],
+    // pierna der
+    [0.18, -1.02], [0.19, -0.92],
+    // rodilla der
+    [0.2, -0.82], [0.22, -0.72],
+    // muslo der exterior
+    [0.24, -0.55], [0.26, -0.44],
+    // cadera der
+    [0.28, -0.32], [0.24, -0.18],
+    // cintura der
+    [0.22, -0.05], [0.24, 0.1],
+    // axila der
+    [0.26, -0.1], [0.28, -0.3],
+    // muñeca sube
+    [0.3, -0.42], [0.32, -0.55],
+    // mano der
+    [0.38, -0.52], [0.42, -0.38],
+    // codo der
+    [0.44, -0.28], [0.48, -0.18],
+    // brazo der borde exterior
+    [0.52, 0.0], [0.5, 0.25],
+    // hombro der
+    [0.42, 0.38], [0.18, 0.45],
+    // cuello der
+    [0.12, 0.58],
+  ];
+
+  const [sx0, sy0] = wToC(pts[0][0], pts[0][1]);
+  ctx.moveTo(sx0, sy0);
+  for(let i=1; i<pts.length; i++){
+    const prev = pts[i-1];
+    const curr = pts[i];
+    const [px,py] = wToC(prev[0], prev[1]);
+    const [cx2,cy2] = wToC(curr[0], curr[1]);
+    const mx = (px+cx2)/2, my = (py+cy2)/2;
+    ctx.quadraticCurveTo(px, py, mx, my);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(25,12,16,0.97)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(120,70,80,0.7)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+// Crear máscara offscreen del cuerpo para clipping
+const maskCanvas = document.createElement('canvas');
+maskCanvas.width = cv.width;
+maskCanvas.height = cv.height;
+const mctx = maskCanvas.getContext('2d');
+
+function buildMask(){
+  mctx.clearRect(0,0,cv.width,cv.height);
+  // Cabeza
+  mctx.beginPath();
+  mctx.arc(BODY_CX, BODY_CY - 0.85*BODY_SY, 38, 0, Math.PI*2);
+  mctx.fillStyle = '#fff';
+  mctx.fill();
+  // Cuerpo
+  const pts = [
+    [-0.12,0.58],[-0.18,0.45],[-0.42,0.38],[-0.5,0.25],
+    [-0.52,0.0],[-0.48,-0.18],[-0.44,-0.28],[-0.42,-0.38],
+    [-0.38,-0.52],[-0.32,-0.55],[-0.3,-0.42],[-0.28,-0.3],
+    [-0.26,-0.1],[-0.24,0.1],[-0.22,-0.05],[-0.24,-0.18],
+    [-0.28,-0.32],[-0.26,-0.44],[-0.24,-0.55],[-0.22,-0.72],
+    [-0.2,-0.82],[-0.19,-0.92],[-0.18,-1.02],[-0.16,-1.08],
+    [-0.08,-1.1],[0.0,-1.1],[0.08,-1.1],[0.16,-1.08],
+    [0.18,-1.02],[0.19,-0.92],[0.2,-0.82],[0.22,-0.72],
+    [0.24,-0.55],[0.26,-0.44],[0.28,-0.32],[0.24,-0.18],
+    [0.22,-0.05],[0.24,0.1],[0.26,-0.1],[0.28,-0.3],
+    [0.3,-0.42],[0.32,-0.55],[0.38,-0.52],[0.42,-0.38],
+    [0.44,-0.28],[0.48,-0.18],[0.52,0.0],[0.5,0.25],
+    [0.42,0.38],[0.18,0.45],[0.12,0.58],
+  ];
+  const [sx0,sy0] = wToC(pts[0][0],pts[0][1]);
+  mctx.beginPath();
+  mctx.moveTo(sx0,sy0);
+  for(let i=1;i<pts.length;i++){
+    const prev=pts[i-1], curr=pts[i];
+    const [px,py]=wToC(prev[0],prev[1]);
+    const [cx2,cy2]=wToC(curr[0],curr[1]);
+    mctx.quadraticCurveTo(px,py,(px+cx2)/2,(py+cy2)/2);
+  }
+  mctx.closePath();
+  mctx.fillStyle='#fff';
+  mctx.fill();
+}
+buildMask();
+
+function isInBody(sx, sy){
+  const d = mctx.getImageData(Math.round(sx), Math.round(sy), 1, 1).data;
+  return d[0] > 128;
+}
+
+let allPts = [];
+let zoom = 1.0;
+let panX = 0, panY = 0;
+let animId = null;
+let busy = false;
+
+function ptColor(type, wy){
+  const depth = Math.abs(wy);
+  if(type === 'art'){
+    // arterias: rojo brillante
+    const r = Math.round(220 - depth*30);
+    return `rgba(${r},${Math.round(30+depth*10)},${Math.round(40+depth*10)},0.9)`;
+  } else if(type === 'ven'){
+    // venas: azul oscuro/morado
+    return `rgba(${Math.round(60+depth*20)},${Math.round(20+depth*10)},${Math.round(160-depth*20)},0.85)`;
+  } else {
+    // capilares: rosa tenue
+    return `rgba(200,80,100,0.5)`;
+  }
+}
+
+function redraw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  // Fondo oscuro
+  ctx.fillStyle = '#080408';
+  ctx.fillRect(0,0,cv.width,cv.height);
+
+  // Silueta
+  drawBody();
+
+  if(allPts.length === 0){
+    ctx.fillStyle='rgba(200,180,185,0.35)';
+    ctx.font='13px sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('Presiona ▶ Generar', cv.width/2, cv.height/2+40);
+    return;
+  }
+
+  // Dibujar puntos fractales
+  const scale = zoom;
+  const ox = BODY_CX + panX;
+  const oy = BODY_CY + panY;
+
+  for(const p of allPts){
+    const sx = ox + p.wx * BODY_SX * scale;
+    const sy = oy - p.wy * BODY_SY * scale;
+    if(sx < 0 || sx > cv.width || sy < 0 || sy > cv.height) continue;
+    ctx.fillStyle = p.col;
+    const ps = zoom < 2 ? 1 : zoom < 5 ? 1.5 : 2;
+    ctx.fillRect(sx-ps/2, sy-ps/2, ps, ps);
+  }
+
+  // Corazón
+  const [hx,hy] = [ox, oy - 0.3*BODY_SY*zoom];
+  ctx.beginPath();
+  ctx.arc(hx, hy, 5*zoom, 0, Math.PI*2);
+  ctx.fillStyle='rgba(255,80,80,0.9)';
+  ctx.fill();
+
+  ctx.fillStyle='rgba(200,180,185,0.4)';
+  ctx.font='11px sans-serif';
+  ctx.textAlign='left';
+  ctx.fillText(`${allPts.length.toLocaleString()} pts | zoom ${zoom.toFixed(1)}× | clic = zoom al punto`, 8, cv.height-8);
+}
+
+function generate(){
+  if(busy){ cancelAnimationFrame(animId); busy=false; }
+  const n = parseInt(document.getElementById('sN').value);
+  panX=0; panY=0; zoom=1.0;
+  document.getElementById('oZ').textContent='1×';
+  allPts=[];
+  document.getElementById('status').textContent='Generando fractal...';
+
+  const CHUNK=3000;
+  let wx=0, wy=0.3, done=0;
+
+  function step(){
+    const end=Math.min(done+CHUNK, n+100);
+    for(let i=done;i<end;i++){
+      const res=iterIFS(wx,wy);
+      wx=res.x; wy=res.y;
+      if(i>=100){
+        const sx=BODY_CX+wx*BODY_SX;
+        const sy=BODY_CY-wy*BODY_SY;
+        if(isInBody(Math.round(Math.max(0,Math.min(cv.width-1,sx))), Math.round(Math.max(0,Math.min(cv.height-1,sy))))){
+          allPts.push({wx, wy, col: ptColor(res.type, wy)});
+        }
+      }
+    }
+    done=end;
+    document.getElementById('status').textContent=`Generando... ${allPts.length.toLocaleString()} pts dentro del cuerpo`;
+    redraw();
+    if(done<n+100){ animId=requestAnimationFrame(step); busy=true; }
+    else{ busy=false; document.getElementById('status').textContent=`✓ ${allPts.length.toLocaleString()} puntos. Rojo=arterias · Azul=venas · Rosa=capilares`; }
+  }
+  animId=requestAnimationFrame(step);
+}
+
+document.getElementById('btnGen').addEventListener('click', generate);
+document.getElementById('btnReset').addEventListener('click',()=>{
+  if(animId) cancelAnimationFrame(animId);
+  busy=false; allPts=[]; zoom=1; panX=0; panY=0;
+  document.getElementById('oZ').textContent='1×';
+  document.getElementById('status').textContent='Presiona ▶ Generar para ver el fractal';
+  redraw();
+});
+document.getElementById('bZI').addEventListener('click',()=>{
+  zoom=Math.min(30, parseFloat((zoom*1.6).toFixed(2)));
+  document.getElementById('oZ').textContent=zoom.toFixed(1)+'×';
+  redraw();
+});
+document.getElementById('bZO').addEventListener('click',()=>{
+  zoom=Math.max(0.3, parseFloat((zoom/1.6).toFixed(2)));
+  document.getElementById('oZ').textContent=zoom.toFixed(1)+'×';
+  redraw();
+});
+document.getElementById('btnC').addEventListener('click',()=>{
+  panX=0; panY=0; zoom=1;
+  document.getElementById('oZ').textContent='1×';
+  redraw();
+});
+document.getElementById('sN').addEventListener('input',function(){
+  document.getElementById('oN').textContent=parseInt(this.value).toLocaleString();
+});
+cv.addEventListener('click', function(e){
+  const rect=cv.getBoundingClientRect();
+  const sx=(e.clientX-rect.left)*(cv.width/rect.width);
+  const sy=(e.clientY-rect.top)*(cv.height/rect.height);
+  panX += (BODY_CX+panX-sx)*0.5;
+  panY += (BODY_CY+panY-sy)*0.5;
+  zoom=Math.min(30, parseFloat((zoom*2).toFixed(2)));
+  document.getElementById('oZ').textContent=zoom.toFixed(1)+'×';
+  redraw();
+});
+
+redraw();
+</script>
+
+</main>
+</body>
+</html>
